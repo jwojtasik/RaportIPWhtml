@@ -1,0 +1,16 @@
+{# Rząd wskaźników: ikona, procent, podpis i dymek z pełnym pytaniem oraz źródłem. #}
+{% macro kpi_row(items) %}
+<div class="kpis">
+  {% for kpi in items %}
+  <figure class="kpi" tabindex="0">
+    <img src="{{ image(kpi.icon) }}" alt="">
+    <strong class="kpi-value">{{ kpi.value }}</strong>
+    <figcaption>{{ kpi.question }}</figcaption>
+    <div class="tooltip" role="note">
+      <b>{{ kpi.details }}</b>
+      <i>Source: {{ kpi.source }}</i>
+    </div>
+  </figure>
+  {% endfor %}
+</div>
+{% endmacro %}

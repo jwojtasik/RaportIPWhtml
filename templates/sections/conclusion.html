@@ -1,0 +1,42 @@
+<h1>Conclusion</h1>
+<div class="prose">
+  <p>As we have seen, LGBT and refugee rights vary significantly across Europe, depending on the legal and social context of each country. While Germany is a role model for LGBT equality and inclusion as well as refugee support and protection, Poland and Bulgaria still have a long way to go to ensure the dignity and safety of their LGBT and refugee citizens. We hope that this article has helped you understand the differences and similarities between these three countries and has inspired you to take action for LGBT and refugee rights in your own community.</p>
+  <p>Presented graph contains the comparison between three described country. Each point is depended from the ammount of supprotive answers to certain question. Question is visible by moving the cursor to the point or in the table below the plot. The more supprotive for LGBT community the country is, the bigger the polygon on the graph.</p>
+</div>
+<div id="radar" class="chart" role="img" aria-label="Radar chart comparing supportive answers in {{ countries | join(', ') }}. The same values are in the table below."></div>
+{% if missing %}
+<p class="note">No data:
+  {% for country, numbers in missing.items() %}{{ country }} – question {{ numbers | join(", ") }}{{ "; " if not loop.last else "." }}{% endfor %}
+</p>
+{% endif %}
+<div class="table-wrap" tabindex="0" role="region" aria-label="Questions and supportive answers">
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>Question</th>
+        {% for country in countries %}
+        <th class="num">{{ country }}</th>
+        {% endfor %}
+        <th>Full question</th>
+        <th>Description</th>
+        <th>Source</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for q in questions %}
+      <tr>
+        <td class="num">{{ q.number }}</td>
+        <th scope="row">{{ q.question }}</th>
+        {% for value in q["values"] %}
+        <td class="num">{{ value }}</td>
+        {% endfor %}
+        <td>{{ q.full_question }}</td>
+        <td>{{ q.description }}</td>
+        <td>{{ q.source }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="note">Source: Equaldex.com</p>

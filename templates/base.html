@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ report_title }}</title>
+<link rel="icon" href="{{ image(favicon) }}">
+<style>:root { --accent: {{ accent_color }}; }
+{{ inline("style.css") }}</style>
+</head>
+<body>
+<button class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Toggle agenda">&lt;</button>
+<nav id="sidebar" class="sidebar" aria-label="Agenda">
+  {% for s in sections %}
+  <a href="#{{ s.id }}"><span aria-hidden="true">{{ s.icon }}</span> {{ s.label }}</a>
+  {% endfor %}
+</nav>
+<main>
+  <header class="logos">
+    {% for file, alt in logos %}
+    <img src="{{ image(file) }}" alt="{{ alt }}">
+    {% endfor %}
+  </header>
+  {% for s in sections %}
+  <section id="{{ s.id }}" data-title="{{ s.label }}">
+{% include "sections/" ~ s.id ~ ".html" %}
+  </section>
+  {% endfor %}
+</main>
+{% if plotly_js %}
+<script>{{ plotly_js }}</script>
+{% else %}
+<script src="https://cdn.plot.ly/plotly-{{ plotly_version }}.min.js"></script>
+{% endif %}
+<script type="application/json" id="radar-data">{{ radar_json }}</script>
+<script>{{ inline("app.js") }}</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+:root {
+  --ink: #31333f;
+  --muted: #5f616e;
+  --panel: #f0f2f6;
+  --line: #dfe1e8;
+  --sidebar: 240px;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font: 17px/1.6 system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+}
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Agenda po lewej */
+.sidebar {
+  position: fixed; inset: 0 auto 0 0; z-index: 10;
+  width: var(--sidebar); padding: 72px 12px 24px;
+  background: var(--panel); overflow-y: auto;
+}
+.sidebar a {
+  display: block; padding: 8px 12px; border-radius: 8px;
+  color: var(--ink); text-decoration: none;
+}
+.sidebar a:hover { background: #e2e5ec; }
+.sidebar a[aria-current] { background: #dcdfe8; font-weight: 600; }
+.menu-toggle {
+  position: fixed; top: 14px; left: 14px; z-index: 11;
+  width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 8px;
+  background: #fff; color: var(--ink); font: 600 18px/1 ui-monospace, monospace; cursor: pointer;
+}
+main { margin-left: var(--sidebar); padding: 28px 56px 64px; }
+.menu-closed .sidebar { display: none; }
+.menu-closed main { margin-left: 0; padding-left: 76px; }
+
+.logos { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
+.logos img { height: 72px; width: auto; }
+h1 { margin: 28px 0 16px; color: var(--accent); font-size: 38px; line-height: 1.2; text-wrap: balance; }
+h2 { margin: 0 0 8px; font-size: 20px; }
+section { scroll-margin-top: 100vh; } /* przejście do sekcji nie ucina logotypów */
+.prose { text-align: justify; hyphens: auto; }
+.prose p { margin: 0 0 14px; }
+.note { color: var(--muted); font-size: 15px; }
+
+/* Wskaźniki na stronach krajów */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 24px 0 32px; }
+.kpi { position: relative; margin: 0; padding: 12px; text-align: center; border-radius: 12px; }
+.kpi img { display: block; width: 100%; max-width: 190px; margin: 0 auto; }
+.kpi-value { display: block; margin-top: 12px; color: var(--accent); font-size: 48px; line-height: 1.1; }
+.kpi figcaption { margin-top: 4px; color: var(--muted); font-size: 15px; line-height: 1.35; }
+.tooltip {
+  position: absolute; top: calc(100% + 4px); left: 50%; z-index: 5;
+  width: 320px; padding: 12px 14px; transform: translateX(-50%);
+  border-radius: 8px; background: #2b2d38; color: #fff;
+  font-size: 14px; line-height: 1.45; text-align: left;
+  visibility: hidden; opacity: 0; transition: opacity .12s; pointer-events: none;
+}
+.tooltip i { display: block; margin-top: 6px; }
+.kpi:hover .tooltip, .kpi:focus .tooltip { visibility: visible; opacity: 1; }
+.kpi:first-child .tooltip { left: 0; transform: none; }
+.kpi:last-child .tooltip { left: auto; right: 0; transform: none; }
+
+/* Wykres i tabela */
+.chart { width: 100%; min-height: 640px; margin-top: 16px; }
+.table-wrap { overflow: auto; max-height: 560px; border: 1px solid var(--line); border-radius: 8px; }
+table { width: 100%; min-width: 1180px; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { position: sticky; top: 0; background: var(--panel); }
+tbody th { min-width: 200px; font-weight: 600; }
+tbody tr:last-child > * { border-bottom: 0; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.references { padding-left: 28px; }
+.references li { margin-bottom: 10px; overflow-wrap: anywhere; }
+
+@media (max-width: 1000px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi:nth-child(odd) .tooltip { left: 0; right: auto; transform: none; }
+  .kpi:nth-child(even) .tooltip { left: auto; right: 0; transform: none; }
+}
+@media (max-width: 760px) {
+  main, .menu-closed main { margin-left: 0; padding: 68px 16px 48px; }
+  .sidebar { box-shadow: 0 0 24px rgb(0 0 0 / .2); }
+  .logos { gap: 12px; }
+  .logos img { height: 40px; }
+  h1 { font-size: 28px; }
+  .prose { text-align: left; }
+  .kpis { gap: 12px; }
+  .kpi-value { font-size: 36px; }
+  .tooltip { width: min(280px, 78vw); }
+  .chart { min-height: 420px; }
+}
+@media print {
+  .sidebar, .menu-toggle, .tooltip { display: none; }
+  main, .menu-closed main { margin: 0; padding: 0; }
+  section[hidden] { display: block; }
+  section + section { break-before: page; }
+  .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .table-wrap { max-height: none; overflow: visible; border: 0; }
+  table { min-width: 0; font-size: 10px; }
+  tbody th { min-width: 0; }
+  thead th { position: static; }
+  tr { break-inside: avoid; }
+}
